@@ -18,6 +18,26 @@ Currently in active development. This project has not yet reached its V1.0 relea
 
 
 
+### System Diagnostics
+
+- Operating system identification
+
+- Processor information
+
+- Physical and logical CPU core counts
+
+- CPU utilization measurement
+
+- RAM capacity and utilization
+
+- Windows disk capacity and utilization
+
+- Isolated diagnostic error handling
+
+- Consolidated system diagnostic results
+
+
+
 \### Network Diagnostics
 
 \- Computer hostname identification
@@ -85,6 +105,13 @@ Currently in active development. This project has not yet reached its V1.0 relea
 \- Unit testing and mocking
 
 \- Git and GitHub
+
+
+- Psutil
+
+- System resource monitoring
+
+- Hardware diagnostics
 
 
 
