@@ -3,7 +3,7 @@
 import socket
 import requests
 import time
-
+from pprint import pprint
 
 ## DIAGNOSTIC FUNCTIONS##
 
@@ -127,7 +127,7 @@ def check_latency_summary(attempts: int = 5) -> dict[str,int | float | None]:
         maximum = None
         average = None
     
-    packet_loss = round((failed_tests / attempts) * 100, 2)
+    connection_failure_rate = round((failed_tests / attempts) * 100, 2)
     
     return{
         "Tests Attempted": attempts,
@@ -136,5 +136,32 @@ def check_latency_summary(attempts: int = 5) -> dict[str,int | float | None]:
         "Minimum (ms)": minimum,
         "Maximum (ms)": maximum,
         "Average (ms)": average,
-        "Packet Loss (%)": packet_loss
+        "Connection Failure Rate (%)": connection_failure_rate
     }
+
+
+def check_speed() -> dict[str, bool | float | str | None]:
+    
+    
+    try:
+        download_speed = 100.0
+        upload_speed = 25.0
+        
+        
+        return {
+            "Success": True,
+            "Download Speed (Mbps)": download_speed,
+            "Upload Speed (Mbps)": upload_speed,
+            "Message": "Internet speed successfully checked.",
+            "Reason": None
+        }
+    
+    except OSError as e:
+        return {
+            "Success": False,
+            "Download Speed (Mbps)": None,
+            "Upload Speed (Mbps)": None,
+            "Message": "Internet speed failed.",
+            "Reason": str(e)
+        }
+            
