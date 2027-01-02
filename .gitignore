@@ -1,4 +1,4 @@
- Python cache files
+# Python cache files
 __pycache__/
 *.pyc
 *.pyo
@@ -25,3 +25,8 @@ Desktop.ini
 # Testing cache
 .pytest_cache/
 .coverage
+
+# Application build artifacts
+build/
+dist/
+*.spec
